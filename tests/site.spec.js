@@ -2,181 +2,234 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
-// Embeds e miniaturas externas não fazem parte do que testamos aqui
-const EXTERNAL = /vumbnail|spotify|vimeo|scdn|ERR_|net::/i;
+// Embeds externos não fazem parte do que testamos aqui
+const EXTERNAL = /spotify|vimeo|scdn|ERR_|net::/i;
+const LAYERS = ['showreel', 'mural', 'cartazes', 'marcas', 'projetos', 'musica', 'info'];
 
-async function open(page) {
+async function open(page, hash = '') {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'error' && !EXTERNAL.test(m.text())) errors.push(m.text()); });
-    await page.route(/vumbnail\.com|open\.spotify\.com|player\.vimeo\.com/, r => r.abort());
-    await page.goto('/');
+    await page.route(/open\.spotify\.com|player\.vimeo\.com/, r => r.abort());
+    await page.goto('/' + hash);
     return errors;
 }
 
-const isMobile = (testInfo) => testInfo.project.name === 'mobile';
+const isMobile = testInfo => testInfo.project.name === 'mobile';
 
-test.describe('Estrutura e acessibilidade', () => {
-    test('carrega sem erros de JS e com um único h1', async ({ page }) => {
+/** Clica na etiqueta da camada, abrindo antes o menu no mobile */
+async function toggle(page, id, testInfo) {
+    if (isMobile(testInfo) && id !== 'info') await page.locator('[data-menu]').click();
+    await page.locator(`[data-layer="${id}"]`).click();
+}
+const layer = (page, id) => page.locator(`#${id}`);
+const transform = locator => locator.evaluate(el => el.style.transform);
+
+test.describe('Estrutura', () => {
+    test('carrega sem erros, com um h1 e sem rolagem na página', async ({ page }) => {
         const errors = await open(page);
         await expect(page.locator('h1')).toHaveCount(1);
-        await expect(page.locator('h1')).toContainText('Antônio');
+        await expect(page.locator('h1')).toContainText('Antônio Henrique');
+        const overflow = await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight]);
+        expect(Math.max(...overflow)).toBeLessThanOrEqual(0);
         expect(errors).toEqual([]);
     });
 
-    test('não tem rolagem horizontal na página', async ({ page }) => {
-        await open(page);
-        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-        expect(overflow).toBeLessThanOrEqual(0);
+    test('todas as imagens e vídeos citados existem', async ({ page, request }) => {
+        await open(page, '#mural');
+        await expect(page.locator('.mural__piece').first()).toBeAttached();
+        const urls = await page.evaluate(() => [...new Set([...document.querySelectorAll('[src], [poster], [data-src]')]
+            .flatMap(el => [el.getAttribute('src'), el.getAttribute('poster'), el.getAttribute('data-src')])
+            .filter(u => u && u.startsWith('src/')))]);
+        expect(urls.length).toBeGreaterThan(50);
+        const missing = [];
+        await Promise.all(urls.map(async u => { if (!(await request.head('/' + u)).ok()) missing.push(u); }));
+        expect(missing).toEqual([]);
     });
 
-    test('skip link é o primeiro foco e leva ao conteúdo', async ({ page }, testInfo) => {
-        test.skip(isMobile(testInfo), 'Teclado físico só no desktop');
-        await open(page);
-        await page.keyboard.press('Tab');
-        const skip = page.getByRole('link', { name: 'Pular para o conteúdo' });
-        await expect(skip).toBeFocused();
-        await page.keyboard.press('Enter');
-        await expect(page.locator('#conteudo')).toBeFocused();
+    test('sem JavaScript o conteúdo continua acessível', async ({ browser }) => {
+        const context = await browser.newContext({ javaScriptEnabled: false });
+        const page = await context.newPage();
+        await page.goto('http://localhost:4173/');
+        await expect(page.locator('h1')).toBeVisible();
+        await expect(page.locator('.strip__item')).toHaveCount(22);
+        await expect(page.locator('.strip__item img').first()).toBeVisible();
+        await expect(page.getByText('@nuvensgordas')).toBeVisible();
+        await context.close();
     });
 
-    test('axe: sem violações sérias ou críticas', async ({ page }) => {
-        await open(page);
-        // Revela tudo para o axe medir o contraste do estado final
-        await page.evaluate(() => document.querySelectorAll('[data-reveal]').forEach(e => e.classList.add('is-in')));
-        await page.waitForTimeout(1000);
-        const results = await new AxeBuilder({ page })
-            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-            .exclude('iframe')
-            .analyze();
-        const serious = results.violations.filter(v => ['serious', 'critical'].includes(v.impact || ''));
-        expect(serious.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]);
-    });
+    for (const id of ['', ...LAYERS]) {
+        test(`axe: ${id || 'início'} sem violações sérias`, async ({ page }) => {
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            await open(page, id && `#${id}`);
+            await page.waitForTimeout(500);
+            const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).exclude('iframe').analyze();
+            const serious = violations.filter(v => ['serious', 'critical'].includes(v.impact || ''));
+            expect(serious.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]);
+        });
+    }
 });
 
-test.describe('Galeria de cartazes', () => {
-    test('botão "próximos" avança e atualiza o contador', async ({ page }) => {
+test.describe('Camadas', () => {
+    test('empilham no desktop; no mobile só uma fica aberta', async ({ page }, testInfo) => {
         await open(page);
-        const rail = page.getByTestId('rail');
-        await rail.scrollIntoViewIfNeeded();
-        const viewport = rail.locator('[data-rail-viewport]');
-        await expect(rail.locator('[data-rail-prev]')).toBeDisabled();
-        await rail.getByRole('button', { name: 'Próximos cartazes' }).click();
-        await expect.poll(() => viewport.evaluate(el => el.scrollLeft)).toBeGreaterThan(100);
-        await expect(rail.locator('[data-rail-current]')).not.toHaveText('01');
-        await expect(rail.locator('[data-rail-prev]')).toBeEnabled();
+        await toggle(page, 'mural', testInfo);
+        await expect(layer(page, 'mural')).toBeVisible();
+        await toggle(page, 'cartazes', testInfo);
+        await expect(layer(page, 'cartazes').locator('.strip__track')).toBeVisible();
+        if (isMobile(testInfo)) await expect(layer(page, 'mural')).toBeHidden();
+        else await expect(layer(page, 'mural')).toBeVisible();
+        await expect(page).toHaveURL(/#cartazes$/);
     });
 
-    test('setas do teclado andam um cartaz por vez', async ({ page }, testInfo) => {
-        test.skip(isMobile(testInfo), 'Teclado físico só no desktop');
+    test('Esc fecha da mais nova para a mais antiga', async ({ page }, testInfo) => {
+        test.skip(isMobile(testInfo), 'Pilha só existe no desktop');
         await open(page);
-        const viewport = page.locator('[data-rail-viewport]');
-        await viewport.focus();
-        await page.keyboard.press('ArrowRight');
-        await expect(page.locator('[data-rail-current]')).toHaveText('02');
-        await page.keyboard.press('End');
-        await expect(page.locator('[data-rail-current]')).not.toHaveText('02');
-        await page.keyboard.press('Home');
-        await expect(page.locator('[data-rail-current]')).toHaveText('01');
-    });
-
-    test('arrastar com o mouse rola a galeria sem abrir o modal', async ({ page }, testInfo) => {
-        test.skip(isMobile(testInfo), 'No touch a rolagem é nativa');
-        await open(page);
-        const viewport = page.locator('[data-rail-viewport]');
-        await viewport.scrollIntoViewIfNeeded();
-        const box = await viewport.boundingBox();
-        if (!box) throw new Error('rail sem caixa');
-        const y = box.y + box.height / 2;
-        await page.mouse.move(box.x + box.width * 0.7, y);
-        await page.mouse.down();
-        await page.mouse.move(box.x + box.width * 0.4, y, { steps: 8 });
-        await page.mouse.move(box.x + box.width * 0.2, y, { steps: 8 });
-        await page.mouse.up();
-        expect(await viewport.evaluate(el => el.scrollLeft)).toBeGreaterThan(200);
-        await expect(page.getByTestId('media-modal')).not.toBeVisible();
-    });
-
-    test('clicar num cartaz abre o modal; Esc fecha e devolve o foco', async ({ page }) => {
-        await open(page);
-        const poster = page.locator('.c-poster__button[data-type="image"]').first();
-        await poster.scrollIntoViewIfNeeded();
-        await poster.click();
-        const modal = page.getByTestId('media-modal');
-        await expect(modal).toBeVisible();
-        await expect(modal.locator('img')).toHaveAttribute('alt', 'Dark Souls — Artorias');
+        await toggle(page, 'mural', testInfo);
+        await toggle(page, 'marcas', testInfo);
         await page.keyboard.press('Escape');
-        await expect(modal).not.toBeVisible();
-        await expect(poster).toBeFocused();
+        await expect(layer(page, 'marcas')).toBeHidden();
+        await expect(layer(page, 'mural')).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(layer(page, 'mural')).toBeHidden();
     });
 
-    test('vídeos não tocam com prefers-reduced-motion', async ({ page }) => {
+    test('camada escondida volta para a frente em vez de fechar', async ({ page }, testInfo) => {
+        test.skip(isMobile(testInfo), 'Pilha só existe no desktop');
+        await open(page);
+        await toggle(page, 'mural', testInfo);
+        await toggle(page, 'marcas', testInfo);
+        await toggle(page, 'mural', testInfo);
+        await expect(page.locator('[data-layer="mural"]')).toHaveAttribute('aria-expanded', 'true');
+        const [mural, marcas] = await Promise.all(['mural', 'marcas'].map(id => layer(page, id).evaluate(el => Number(el.style.zIndex))));
+        expect(mural).toBeGreaterThan(marcas);
+    });
+
+    test('rolar na tela inicial abre o mural', async ({ page }, testInfo) => {
+        test.skip(isMobile(testInfo), 'Sem roda no toque');
+        await open(page);
+        await page.mouse.move(700, 450);
+        await page.mouse.wheel(0, 200);
+        await expect(layer(page, 'mural')).toBeVisible();
+    });
+
+    test('âncoras do site antigo abrem a camada certa', async ({ page }) => {
+        await open(page, '#contato');
+        await expect(layer(page, 'info')).toBeVisible();
+    });
+
+    test('o mural desliza com o cursor e para com movimento reduzido', async ({ page }, testInfo) => {
+        test.skip(isMobile(testInfo), 'Depende do mouse');
+        await open(page, '#mural');
+        const piece = page.locator('.mural__piece').first();
+        await page.mouse.move(1430, 450);
+        const before = await transform(piece);
+        await expect.poll(() => transform(piece)).not.toBe(before);
         await page.emulateMedia({ reducedMotion: 'reduce' });
-        await open(page);
-        await page.getByTestId('rail').scrollIntoViewIfNeeded();
-        await page.waitForTimeout(600);
-        const playing = await page.locator('.c-poster video').evaluateAll(vs => vs.filter(v => !v.paused).length);
-        expect(playing).toBe(0);
+        await page.waitForTimeout(1800);
+        const still = await transform(piece);
+        await page.waitForTimeout(300);
+        expect(await transform(piece)).toBe(still);
+    });
+
+    test('Marcas mostra cada marca uma única vez para leitores de tela', async ({ page }) => {
+        await open(page, '#marcas');
+        await expect(layer(page, 'marcas').getByRole('button')).toHaveCount(10);
     });
 });
 
-test.describe('Modais', () => {
-    test('galeria de social media navega com as setas e dá a volta', async ({ page }) => {
-        await open(page);
-        await page.locator('[data-gallery="social"]').click();
-        const modal = page.getByTestId('media-modal');
-        await expect(modal.locator('[data-modal-count]')).toHaveText('01 / 05');
-        await modal.getByRole('button', { name: 'Próxima imagem' }).click();
-        await expect(modal.locator('[data-modal-count]')).toHaveText('02 / 05');
-        await modal.getByRole('button', { name: 'Imagem anterior' }).click();
-        await modal.getByRole('button', { name: 'Imagem anterior' }).click();
-        await expect(modal.locator('[data-modal-count]')).toHaveText('05 / 05');
-        await modal.getByRole('button', { name: 'Fechar' }).click();
-        await expect(modal).not.toBeVisible();
+test.describe('Cartazes', () => {
+    test('botões avançam e voltam um cartaz', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await open(page, '#cartazes');
+        const current = page.locator('[data-strip-current]');
+        await expect(current).toHaveText('01');
+        await page.getByRole('button', { name: 'Próximo cartaz' }).click();
+        await expect(current).toHaveText('02');
+        await page.getByRole('button', { name: 'Cartaz anterior' }).click();
+        await page.getByRole('button', { name: 'Cartaz anterior' }).click();
+        await expect(current).toHaveText('22');
     });
 
-    test('openGallery aceita startIndex (assinatura pública preservada)', async ({ page }) => {
-        await open(page);
-        await page.evaluate(() => window.openGallery('foto', 2));
-        await expect(page.getByTestId('media-modal').locator('[data-modal-count]')).toHaveText('03 / 03');
+    test('arrastar move a fita sem abrir o visualizador', async ({ page }, testInfo) => {
+        test.skip(isMobile(testInfo), 'Arrasto com mouse');
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await open(page, '#cartazes');
+        await page.waitForTimeout(400);
+        await page.mouse.move(1000, 450);
+        await page.mouse.down();
+        await page.mouse.move(300, 450, { steps: 10 });
+        await page.mouse.up();
+        await expect(page.locator('[data-strip-current]')).not.toHaveText('01');
+        await expect(page.getByTestId('lightbox')).toBeHidden();
     });
 
-    test('modal de cliente mostra nome e serviços', async ({ page }) => {
-        await open(page);
-        const btn = page.locator('[data-client="gilbarco"]');
-        await btn.scrollIntoViewIfNeeded();
-        await btn.click();
-        const modal = page.getByTestId('client-modal');
-        await expect(modal).toBeVisible();
-        await expect(modal.locator('.c-client-sheet__name')).toHaveText('Gilbarco Veeder-Root');
-        await expect(modal.locator('.c-chips li')).toHaveCount(3);
+    test('abrir um cartaz, navegar com as setas e devolver o foco', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await open(page, '#cartazes');
+        await page.getByRole('button', { name: 'Próximo cartaz' }).click();
+        const poster = page.locator('[data-poster="1"]');
+        await poster.click();
+        const box = page.getByTestId('lightbox');
+        await expect(box.locator('img')).toHaveAttribute('src', /artorias-poster-4-1600/);
+        await page.keyboard.press('ArrowRight');
+        await expect(box.locator('[data-count]')).toHaveText('3/22');
         await page.keyboard.press('Escape');
-        await expect(modal).not.toBeVisible();
+        await expect(box).toBeHidden();
+        await expect(poster).toBeFocused();
+        await expect(layer(page, 'cartazes')).toBeVisible();
     });
 
-    test('showreel abre o player do Vimeo', async ({ page }) => {
-        await open(page);
-        await page.getByTestId('reel').click();
-        await expect(page.getByTestId('media-modal').locator('iframe')).toHaveAttribute('src', /player\.vimeo\.com\/video\/1187397152/);
+    test('vídeos não tocam com movimento reduzido', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await open(page, '#cartazes');
+        await page.waitForTimeout(600);
+        expect(await page.locator('#cartazes video').evaluateAll(vs => vs.filter(v => !(/** @type {HTMLVideoElement} */ (v).paused)).length)).toBe(0);
     });
 });
 
-test.describe('Navegação', () => {
-    test('menu móvel abre, navega e fecha', async ({ page }, testInfo) => {
-        test.skip(!isMobile(testInfo), 'Menu só existe no mobile');
-        await open(page);
-        await page.getByTestId('menu-open').click();
-        const menu = page.getByTestId('menu');
-        await expect(menu).toBeVisible();
-        await menu.getByRole('link', { name: /Contato/ }).click();
-        await expect(menu).not.toBeVisible();
-        await expect(page.locator('#contato')).toBeInViewport();
+test.describe('Projetos, showreel e música', () => {
+    test('passar o mouse folheia as imagens da série', async ({ page }, testInfo) => {
+        test.skip(isMobile(testInfo), 'Depende do mouse');
+        await open(page, '#projetos');
+        await page.waitForTimeout(1300);
+        const image = page.locator('[data-series="0"] .project__image');
+        const box = await image.boundingBox();
+        if (!box) throw new Error('sem caixa');
+        await page.mouse.move(box.x + box.width * 0.9, box.y + 50);
+        await expect(image.locator('img').nth(4)).toHaveClass(/is-on/);
+        await image.click({ position: { x: box.width * 0.9, y: 50 } });
+        await expect(page.getByTestId('lightbox').locator('[data-count]')).toHaveText('5/5');
     });
 
-    test('links do header apontam para seções existentes', async ({ page }, testInfo) => {
-        test.skip(isMobile(testInfo), 'Links visíveis só no desktop');
+    test('showreel cresce até a tela inteira, troca de filme e volta', async ({ page }) => {
+        await open(page, '#showreel');
+        await page.getByRole('button', { name: 'Assistir em tela cheia' }).click();
+        const frame = page.locator('#showreel iframe');
+        await expect(frame).toHaveAttribute('src', /video\/1187397152/);
+        await expect.poll(() => page.locator('#showreel').evaluate(el => el.clientWidth - innerWidth)).toBe(0);
+        await page.getByRole('button', { name: /Sumahaze/ }).click();
+        await expect(frame).toHaveAttribute('src', /video\/452013643/);
+        await page.locator('[data-reel-close]').click();
+        await expect(frame).toHaveCount(0);
+        await expect(page.getByRole('button', { name: 'Assistir em tela cheia' })).toBeFocused();
+    });
+
+    test('Spotify só carrega quando a janela abre', async ({ page }, testInfo) => {
         await open(page);
-        const hrefs = await page.locator('.l-header__links a').evaluateAll(as => as.map(a => a.getAttribute('href')));
-        for (const h of hrefs) await expect(page.locator(String(h))).toHaveCount(1);
+        await expect(page.locator('#musica iframe')).toHaveCount(0);
+        await toggle(page, 'musica', testInfo);
+        await expect(page.locator('#musica iframe')).toHaveAttribute('src', /open\.spotify\.com/);
+    });
+
+    test('funções globais antigas continuam funcionando', async ({ page }) => {
+        await open(page);
+        const count = page.getByTestId('lightbox').locator('[data-count]');
+        await page.evaluate(() => /** @type {any} */ (window).openGallery('foto', 2));
+        await expect(count).toHaveText('3/3');
+        await page.evaluate(() => /** @type {any} */ (window).changeGalleryImage(1));
+        await expect(count).toHaveText('1/3');
+        await page.evaluate(() => { /** @type {any} */ (window).closeModal(); /** @type {any} */ (window).openClientModal('ciee'); });
+        await expect(page.locator('#lightbox-title')).toContainText('CIEE RS');
     });
 });
