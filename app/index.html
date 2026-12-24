@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Antônio Henrique — Diretor de Arte, Branding e Motion</title>
+    <meta name="description" content="Portfólio de Antônio Henrique: diretor de arte e designer em São Paulo. Cartazes, branding, motion graphics, fotografia e música.">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:title" content="Antônio Henrique — Diretor de Arte">
+    <meta property="og:description" content="Cartazes, branding, motion graphics, fotografia e música.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://fabferna.github.io/antonio-henrique/src/img/opt/me-800.webp">
+    <script>document.documentElement.className = 'js';</script>
+    <!--fontes-->
+    <script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+    <header class="topbar">
+        <!--navegacao-->
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+        <div class="ident">
+            <h1 class="ident__title">Antônio Henrique<span class="sr-only">, diretor de arte e designer em São Paulo</span></h1>
+            <button type="button" class="ident__button" data-ident aria-label="Abrir o mural de trabalhos">
+                <canvas class="ident__canvas" aria-hidden="true"></canvas>
+            </button>
+            <p class="ident__hint" data-hint aria-hidden="true"><span class="pill">Role ou clique para abrir o mural</span></p>
+        </div>
+        <!--camadas-->
+        <!--informacoes-->
+    </main>
+
+    <footer class="clock" aria-label="Data e hora em São Paulo">
+        <span data-date></span><span data-time></span><span>Disponível para projetos</span>
+    </footer>
+
+    <div class="tag pill" data-tag aria-hidden="true"></div>
+
+    <dialog class="lightbox" data-testid="lightbox" aria-labelledby="lightbox-title">
+        <div class="lightbox__stage" data-stage></div>
+        <button type="button" class="pill lightbox__close" data-close>Fechar</button>
+        <button type="button" class="pill lightbox__prev" data-prev>Anterior</button>
+        <button type="button" class="pill lightbox__next" data-next>Próxima</button>
+        <p class="lightbox__caption"><span class="pill is-static" id="lightbox-title"></span><span class="pill is-static" data-count aria-live="polite"></span></p>
+    </dialog>
+</body>
+</html>

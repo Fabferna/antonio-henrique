@@ -1,518 +1,166 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Antônio Henrique — Diretor de Arte, Branding e Motion</title>
     <meta name="description" content="Portfólio de Antônio Henrique: diretor de arte e designer em São Paulo. Cartazes, branding, motion graphics, fotografia e música.">
-    <meta name="theme-color" content="#0B0B0A">
+    <meta name="theme-color" content="#000000">
     <meta name="color-scheme" content="dark">
-
     <meta property="og:title" content="Antônio Henrique — Diretor de Arte">
     <meta property="og:description" content="Cartazes, branding, motion graphics, fotografia e música.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="src/img/opt/me-800.webp">
-
-    <link rel="preload" href="src/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" href="src/img/opt/elden-ring-samurai-poster-1-480.webp" fetchpriority="high">
-    <link rel="stylesheet" href="src/styles/style.css">
-    <script src="src/script/script.js" defer></script>
+    <meta property="og:image" content="https://fabferna.github.io/antonio-henrique/src/img/opt/me-800.webp">
+    <script>document.documentElement.className = 'js';</script>
+    <link rel="preload" href="./assets/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/app.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/app.css">
 </head>
 <body>
-
-    <a href="#conteudo" class="c-skip-link">Pular para o conteúdo</a>
-
-    <!-- Rótulo contextual que acompanha o cursor (decorativo) -->
-    <div class="c-cursor" aria-hidden="true" data-testid="cursor"><span class="c-cursor__label"></span></div>
-
-    <!-- ═══════════════ NAVEGAÇÃO ═══════════════ -->
-    <header class="l-header" data-testid="header">
-        <nav class="l-header__inner" aria-label="Principal">
-            <a href="#topo" class="c-logo" aria-label="Antônio Henrique, início">AH<span class="u-accent">.</span></a>
-
-            <ul class="l-header__links" role="list">
-                <li><a href="#cartazes">Cartazes</a></li>
-                <li><a href="#branding">Branding</a></li>
-                <li><a href="#motion">Motion</a></li>
-                <li><a href="#musica">Música</a></li>
-                <li><a href="#sobre">Sobre</a></li>
+    <header class="topbar">
+        
+        <a class="skip pill" href="#conteudo">Pular para o conteúdo</a>
+        <nav class="nav" aria-label="Principal" data-nav>
+            <button type="button" class="pill nav__toggle" data-menu aria-expanded="false" aria-controls="nav-list">Menu</button>
+            <ul class="nav__list" id="nav-list">
+                <li><a class="pill" href="#showreel" role="button" data-layer="showreel" aria-expanded="false" aria-controls="showreel">Showreel</a></li>
+                <li><a class="pill" href="#mural" role="button" data-layer="mural" aria-expanded="false" aria-controls="mural">Mural</a></li>
+                <li><a class="pill" href="#cartazes" role="button" data-layer="cartazes" aria-expanded="false" aria-controls="cartazes">Cartazes</a></li>
+                <li><a class="pill" href="#marcas" role="button" data-layer="marcas" aria-expanded="false" aria-controls="marcas">Marcas</a></li>
+                <li><a class="pill" href="#projetos" role="button" data-layer="projetos" aria-expanded="false" aria-controls="projetos">Projetos</a></li>
+                <li><a class="pill" href="#musica" role="button" data-layer="musica" aria-expanded="false" aria-controls="musica">Música</a></li>
             </ul>
-
-            <a href="#contato" class="c-button c-button--small c-button--accent l-header__cta">Contato</a>
-
-            <button type="button" class="c-menu-toggle" aria-haspopup="dialog" aria-controls="menu" data-testid="menu-open">
-                <span class="u-visually-hidden">Abrir menu</span>
-                <span class="c-menu-toggle__bar" aria-hidden="true"></span>
-                <span class="c-menu-toggle__bar" aria-hidden="true"></span>
-            </button>
         </nav>
+        <a class="pill topbar__info" href="#info" role="button" data-layer="info" aria-expanded="false" aria-controls="info">Informações</a>
     </header>
 
-    <dialog class="c-menu" id="menu" aria-label="Menu" data-testid="menu">
-        <div class="c-menu__top">
-            <span class="c-logo" aria-hidden="true">AH<span class="u-accent">.</span></span>
-            <button type="button" class="c-icon-button" data-close aria-label="Fechar menu">
-                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-            </button>
-        </div>
-        <nav aria-label="Menu móvel">
-            <ol class="c-menu__list">
-                <li><a href="#cartazes"><span>01</span>Cartazes</a></li>
-                <li><a href="#branding"><span>02</span>Branding</a></li>
-                <li><a href="#mais-trabalhos"><span>03</span>Social &amp; Foto</a></li>
-                <li><a href="#motion"><span>04</span>Motion</a></li>
-                <li><a href="#musica"><span>05</span>Música</a></li>
-                <li><a href="#sobre"><span>06</span>Sobre</a></li>
-                <li><a href="#contato"><span>07</span>Contato</a></li>
-            </ol>
-        </nav>
-        <p class="c-menu__foot">São Paulo, BR — disponível para projetos</p>
-    </dialog>
-
     <main id="conteudo" tabindex="-1">
-
-        <!-- ═══════════════ HERO ═══════════════ -->
-        <section class="s-hero" id="topo" aria-labelledby="hero-title" data-testid="hero">
-            <div class="s-hero__meta">
-                <p>Direção de arte<br>Branding · Motion · Foto</p>
-                <p class="s-hero__status"><span class="c-dot" aria-hidden="true"></span>Disponível para projetos</p>
-                <p class="s-hero__place">São Paulo, BR</p>
-            </div>
-
-            <h1 class="s-hero__title" id="hero-title">
-                <span class="s-hero__line"><span>Antônio</span></span>
-                <span class="s-hero__line"><span>Henrique<span class="u-accent">.</span></span></span>
-            </h1>
-
-            <div class="s-hero__bottom">
-                <p class="s-hero__lede">Design que vira <em>cartaz</em>, marca e movimento.</p>
-
-                <dl class="s-hero__stats">
-                    <div><dt>Anos de estrada</dt><dd>8+</dd></div>
-                    <div><dt>Projetos entregues</dt><dd>60+</dd></div>
-                    <div><dt>Disciplinas</dt><dd>5</dd></div>
-                </dl>
-
-                <a href="#cartazes" class="c-button c-button--ghost s-hero__cta">
-                    Ver trabalhos
-                    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1.5 7.5 7 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </a>
-            </div>
-
-            <!-- Pilha de cartazes que reage ao mouse -->
-            <div class="s-hero__stack" aria-hidden="true" data-tilt>
-                <img class="s-hero__card s-hero__card--3" src="src/img/opt/poster-ramen-3-480.webp" alt="" width="480" height="679" decoding="async">
-                <img class="s-hero__card s-hero__card--2" src="src/img/opt/skate-poster-3-480.webp" alt="" width="480" height="600" decoding="async">
-                <img class="s-hero__card s-hero__card--1" src="src/img/opt/elden-ring-samurai-poster-1-480.webp" alt="" width="480" height="679" decoding="async" fetchpriority="high">
-            </div>
-        </section>
-
-        <div class="c-marquee" aria-hidden="true">
-            <div class="c-marquee__track">
-                <span>Cartazes</span><span>Branding</span><span>Motion graphics</span><span>Fotografia</span><span>Social media</span><span>Música</span>
-                <span>Cartazes</span><span>Branding</span><span>Motion graphics</span><span>Fotografia</span><span>Social media</span><span>Música</span>
-            </div>
-        </div>
-
-        <!-- ═══════════════ CARTAZES — GALERIA ARRASTÁVEL ═══════════════ -->
-        <section class="s-posters" id="cartazes" aria-labelledby="posters-title" data-testid="posters">
-            <header class="c-section-head">
-                <p class="c-eyebrow"><span>01</span> Cartazes</p>
-                <h2 class="c-section-head__title" id="posters-title">Cartazes &amp; motion posters</h2>
-                <p class="c-section-head__aside">Cinema, games e cultura pop em pôster. Arraste, role ou use as setas do teclado.</p>
-            </header>
-
-            <div class="c-rail" data-rail data-testid="rail">
-                <div class="c-rail__viewport" data-rail-viewport tabindex="0" role="region" aria-label="Galeria de cartazes, role horizontalmente" data-cursor="Arraste">
-                    <ol class="c-rail__track" data-rail-track>
-                        <li class="c-poster" style="--ar: 720/900">
-                            <button type="button" class="c-poster__button" data-media="src/img/augustinho-dance-3.mp4" data-type="video" data-title="Augustinho Dance">
-                                <video class="c-poster__media" muted loop playsinline preload="none" poster="src/img/opt/augustinho-dance-3-poster.webp" data-src="src/img/augustinho-dance-3.mp4"></video>
-                                <span class="u-visually-hidden">Abrir Augustinho Dance (vídeo)</span>
-                            </button>
-                            <p class="c-poster__caption"><span>01</span>Augustinho Dance <i>Motion</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 3508/4961">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/artorias-poster-4-1600.webp" data-type="image" data-title="Dark Souls — Artorias">
-                                <img class="c-poster__media" src="src/img/opt/artorias-poster-4-480.webp" srcset="src/img/opt/artorias-poster-4-480.webp 480w, src/img/opt/artorias-poster-4-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz Dark Souls com o cavaleiro Artorias em preto e branco" width="480" height="679" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>02</span>Dark Souls — Artorias <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 3508/4961">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/auto-da-compadecida-poster-2-1600.webp" data-type="image" data-title="O Auto da Compadecida">
-                                <img class="c-poster__media" src="src/img/opt/auto-da-compadecida-poster-2-480.webp" srcset="src/img/opt/auto-da-compadecida-poster-2-480.webp 480w, src/img/opt/auto-da-compadecida-poster-2-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz O Auto da Compadecida com cenas do filme e títulos em japonês" width="480" height="679" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>03</span>O Auto da Compadecida <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 720/900">
-                            <button type="button" class="c-poster__button" data-media="src/img/chainsawman-poster-1.mp4" data-type="video" data-title="Chainsaw Man">
-                                <video class="c-poster__media" muted loop playsinline preload="none" poster="src/img/opt/chainsawman-poster-1-poster.webp" data-src="src/img/chainsawman-poster-1.mp4"></video>
-                                <span class="u-visually-hidden">Abrir Chainsaw Man (vídeo)</span>
-                            </button>
-                            <p class="c-poster__caption"><span>04</span>Chainsaw Man <i>Motion</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 3508/4961">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/coraline-1600.webp" data-type="image" data-title="Coraline">
-                                <img class="c-poster__media" src="src/img/opt/coraline-480.webp" srcset="src/img/opt/coraline-480.webp 480w, src/img/opt/coraline-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz Coraline com a casa rosa e a personagem em fundo claro" width="480" height="679" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>05</span>Coraline <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 720/900">
-                            <button type="button" class="c-poster__button" data-media="src/img/dandadan-motion-poster-1.mp4" data-type="video" data-title="Dandadan">
-                                <video class="c-poster__media" muted loop playsinline preload="none" poster="src/img/opt/dandadan-motion-poster-1-poster.webp" data-src="src/img/dandadan-motion-poster-1.mp4"></video>
-                                <span class="u-visually-hidden">Abrir Dandadan (vídeo)</span>
-                            </button>
-                            <p class="c-poster__caption"><span>06</span>Dandadan <i>Motion</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 3508/4961">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/dark-souls-motion-poster-4-1600.webp" data-type="image" data-title="Dark Souls">
-                                <img class="c-poster__media" src="src/img/opt/dark-souls-motion-poster-4-480.webp" srcset="src/img/opt/dark-souls-motion-poster-4-480.webp 480w, src/img/opt/dark-souls-motion-poster-4-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz Dark Souls com grade de cenas do jogo em preto" width="480" height="679" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>07</span>Dark Souls <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 2480/3508">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/drink-poster-1600.webp" data-type="image" data-title="Drink">
-                                <img class="c-poster__media" src="src/img/opt/drink-poster-480.webp" srcset="src/img/opt/drink-poster-480.webp 480w, src/img/opt/drink-poster-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz tipográfico Drink com copo de whisky em preto e branco" width="480" height="679" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>08</span>Drink <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 3508/4961">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/elden-ring-samurai-poster-1-1600.webp" data-type="image" data-title="Elden Ring — Samurai I">
-                                <img class="c-poster__media" src="src/img/opt/elden-ring-samurai-poster-1-480.webp" srcset="src/img/opt/elden-ring-samurai-poster-1-480.webp 480w, src/img/opt/elden-ring-samurai-poster-1-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz Elden Ring com silhueta de samurai diante de um sol laranja" width="480" height="679" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>09</span>Elden Ring — Samurai I <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 3508/4961">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/elden-ring-samurai-poster-2-1600.webp" data-type="image" data-title="Elden Ring — Samurai II">
-                                <img class="c-poster__media" src="src/img/opt/elden-ring-samurai-poster-2-480.webp" srcset="src/img/opt/elden-ring-samurai-poster-2-480.webp 480w, src/img/opt/elden-ring-samurai-poster-2-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz Elden Ring com ilustração do samurai em traço branco sobre preto" width="480" height="679" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>10</span>Elden Ring — Samurai II <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 3508/4961">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/elden-ring-samurai-poster-3-1600.webp" data-type="image" data-title="Elden Ring — Samurai III">
-                                <img class="c-poster__media" src="src/img/opt/elden-ring-samurai-poster-3-480.webp" srcset="src/img/opt/elden-ring-samurai-poster-3-480.webp 480w, src/img/opt/elden-ring-samurai-poster-3-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz Elden Ring com paisagens em alto contraste e lua crescente" width="480" height="679" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>11</span>Elden Ring — Samurai III <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 3508/4961">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/fez-poster-1-1600.webp" data-type="image" data-title="Fez">
-                                <img class="c-poster__media" src="src/img/opt/fez-poster-1-480.webp" srcset="src/img/opt/fez-poster-1-480.webp 480w, src/img/opt/fez-poster-1-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz Fez com torre em pixel art flutuando sobre nuvens" width="480" height="679" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>12</span>Fez <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 1080/1350">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/fifa-98-960.webp" data-type="image" data-title="World Cup 98">
-                                <img class="c-poster__media" src="src/img/opt/fifa-98-480.webp" srcset="src/img/opt/fifa-98-480.webp 480w, src/img/opt/fifa-98-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz World Cup 98 com colagem de fotos da Copa e textos em japonês" width="480" height="600" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>13</span>World Cup 98 <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 480/600">
-                            <button type="button" class="c-poster__button" data-media="src/img/jujutsu-kaisen-motion-poster-3.mp4" data-type="video" data-title="Jujutsu Kaisen">
-                                <video class="c-poster__media" muted loop playsinline preload="none" poster="src/img/opt/jujutsu-kaisen-motion-poster-3-poster.webp" data-src="src/img/jujutsu-kaisen-motion-poster-3.mp4"></video>
-                                <span class="u-visually-hidden">Abrir Jujutsu Kaisen (vídeo)</span>
-                            </button>
-                            <p class="c-poster__caption"><span>14</span>Jujutsu Kaisen <i>Motion</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 516/480">
-                            <button type="button" class="c-poster__button" data-media="src/img/motion-poster.mp4" data-type="video" data-title="Abstract Motion">
-                                <video class="c-poster__media" muted loop playsinline preload="none" poster="src/img/opt/motion-poster-poster.webp" data-src="src/img/motion-poster.mp4"></video>
-                                <span class="u-visually-hidden">Abrir Abstract Motion (vídeo)</span>
-                            </button>
-                            <p class="c-poster__caption"><span>15</span>Abstract Motion <i>Motion</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 480/600">
-                            <button type="button" class="c-poster__button" data-media="src/img/os-normais-motion-poster.mp4" data-type="video" data-title="Os Normais">
-                                <video class="c-poster__media" muted loop playsinline preload="none" poster="src/img/opt/os-normais-motion-poster-poster.webp" data-src="src/img/os-normais-motion-poster.mp4"></video>
-                                <span class="u-visually-hidden">Abrir Os Normais (vídeo)</span>
-                            </button>
-                            <p class="c-poster__caption"><span>16</span>Os Normais <i>Motion</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 1080/1920">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/ozzy-960.webp" data-type="image" data-title="Ozzy">
-                                <img class="c-poster__media" src="src/img/opt/ozzy-480.webp" srcset="src/img/opt/ozzy-480.webp 480w, src/img/opt/ozzy-960.webp 960w" sizes="(max-width: 640px) 50vw, 22vw" alt="Cartaz Ozzy com retrato em preto e branco e chifres" width="480" height="853" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>17</span>Ozzy <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 2480/3508">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/poster-ramen-3-1600.webp" data-type="image" data-title="Ramen">
-                                <img class="c-poster__media" src="src/img/opt/poster-ramen-3-480.webp" srcset="src/img/opt/poster-ramen-3-480.webp 480w, src/img/opt/poster-ramen-3-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz tipográfico Ramen com tigela de lámen em preto e branco" width="480" height="679" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>18</span>Ramen <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 480/600">
-                            <button type="button" class="c-poster__button" data-media="src/img/project-datena-chair-2.mp4" data-type="video" data-title="Datena Chair">
-                                <video class="c-poster__media" muted loop playsinline preload="none" poster="src/img/opt/project-datena-chair-2-poster.webp" data-src="src/img/project-datena-chair-2.mp4"></video>
-                                <span class="u-visually-hidden">Abrir Datena Chair (vídeo)</span>
-                            </button>
-                            <p class="c-poster__caption"><span>19</span>Datena Chair <i>Motion</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 3508/4961">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/projetc-teoe-poster-3-1600.webp" data-type="image" data-title="The End of Evangelion">
-                                <img class="c-poster__media" src="src/img/opt/projetc-teoe-poster-3-480.webp" srcset="src/img/opt/projetc-teoe-poster-3-480.webp 480w, src/img/opt/projetc-teoe-poster-3-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz The End of Evangelion com faixas de cenas do anime" width="480" height="679" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>20</span>The End of Evangelion <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 1080/1350">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/skate-poster-3-960.webp" data-type="image" data-title="Skate">
-                                <img class="c-poster__media" src="src/img/opt/skate-poster-3-480.webp" srcset="src/img/opt/skate-poster-3-480.webp 480w, src/img/opt/skate-poster-3-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz tipográfico Skate com skate em perspectiva" width="480" height="600" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>21</span>Skate <i>Cartaz</i></p>
-                        </li>
-                        <li class="c-poster" style="--ar: 3508/4961">
-                            <button type="button" class="c-poster__button" data-media="src/img/opt/artorias-poster-3-1600.webp" data-type="image" data-title="Dark Souls — Artorias II">
-                                <img class="c-poster__media" src="src/img/opt/artorias-poster-3-480.webp" srcset="src/img/opt/artorias-poster-3-480.webp 480w, src/img/opt/artorias-poster-3-960.webp 960w" sizes="(max-width: 640px) 60vw, 30vw" alt="Cartaz Dark Souls com Artorias e tipografia japonesa" width="480" height="679" loading="lazy" decoding="async">
-                            </button>
-                            <p class="c-poster__caption"><span>22</span>Dark Souls — Artorias II <i>Cartaz</i></p>
-                        </li>
-                    </ol>
-                </div>
-
-                <div class="c-rail__controls">
-                    <div class="c-rail__progress" aria-hidden="true"><span data-rail-progress></span></div>
-                    <p class="c-rail__count" aria-hidden="true"><span data-rail-current>01</span> / 22</p>
-                    <div class="c-rail__buttons">
-                        <button type="button" class="c-icon-button" data-rail-prev aria-label="Cartazes anteriores">
-                            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </button>
-                        <button type="button" class="c-icon-button" data-rail-next aria-label="Próximos cartazes">
-                            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══════════════ BRANDING ═══════════════ -->
-        <section class="s-branding u-theme-paper" id="branding" aria-labelledby="branding-title" data-testid="branding">
-            <header class="c-section-head">
-                <p class="c-eyebrow"><span>02</span> Branding</p>
-                <h2 class="c-section-head__title" id="branding-title">Marcas com <em>presença</em></h2>
-                <p class="c-section-head__aside">Identidades visuais para arquitetura, saúde, direito e indústria: do símbolo ao sistema.</p>
-            </header>
-
-            <div class="s-branding__clients">
-                <h3 class="c-label" id="clients-title">Trabalhei com</h3>
-                <ul class="s-branding__client-list" role="list" aria-labelledby="clients-title">
-                    <li><button type="button" class="c-client" data-client="yamaha"><img src="src/img/opt/trabalhei--destaque-yamaha-800.webp" alt="Yamaha" width="800" height="600" loading="lazy" decoding="async"><span class="u-visually-hidden">: ver trabalhos</span></button></li>
-                    <li><button type="button" class="c-client" data-client="egtc"><img src="src/img/opt/trabalhei--destaque-egtc-800.webp" alt="EGTC Engetec Infra" width="800" height="600" loading="lazy" decoding="async"><span class="u-visually-hidden">: ver trabalhos</span></button></li>
-                    <li><button type="button" class="c-client" data-client="gilbarco"><img src="src/img/opt/trabalhei--destaque-gilbarco-800.webp" alt="Gilbarco Veeder-Root" width="800" height="600" loading="lazy" decoding="async"><span class="u-visually-hidden">: ver trabalhos</span></button></li>
-                    <li><button type="button" class="c-client" data-client="ciee"><img src="src/img/opt/trabalhei--destaque-ciee-800.webp" alt="CIEE RS" width="800" height="600" loading="lazy" decoding="async"><span class="u-visually-hidden">: ver trabalhos</span></button></li>
-                </ul>
-            </div>
-
-            <ul class="s-branding__grid" role="list">
-                <li class="c-project c-project--feature">
-                    <button type="button" class="c-project__button" data-media="src/img/opt/branding--branding-6-full.webp" data-type="image" data-title="Guarda — design de produto" data-cursor="Abrir">
-                        <span class="c-project__frame"><img src="src/img/opt/thumbnail--tumbnail-6-full.webp" srcset="src/img/opt/thumbnail--tumbnail-6-800.webp 800w, src/img/opt/thumbnail--tumbnail-6-full.webp 1200w" sizes="(max-width: 800px) 100vw, 92vw" alt="Marca Guarda: montanha sobre sol listrado em degradê" width="1200" height="900" loading="lazy" decoding="async"></span>
-                        <span class="c-project__meta"><span class="c-project__name">Guarda</span><span class="c-project__cat">Design de produto</span><span class="c-project__tag">Destaque</span></span>
-                    </button>
-                </li>
-                <li class="c-project c-project--wide">
-                    <button type="button" class="c-project__button" data-media="src/img/opt/branding--branding-2-full.webp" data-type="image" data-title="DSK Arquitetura" data-cursor="Abrir">
-                        <span class="c-project__frame"><img src="src/img/opt/thumbnail--tumbnail-2-800.webp" alt="Símbolo DSK Arquitetura: arcos concêntricos em linhas finas" width="800" height="600" loading="lazy" decoding="async"></span>
-                        <span class="c-project__meta"><span class="c-project__name">DSK Arquitetura</span><span class="c-project__cat">Arquitetura</span></span>
-                    </button>
-                </li>
-                <li class="c-project">
-                    <button type="button" class="c-project__button" data-media="src/img/opt/branding--branding-3-full.webp" data-type="image" data-title="Erica Loredo" data-cursor="Abrir">
-                        <span class="c-project__frame"><img src="src/img/opt/thumbnail--tumbnail-3-800.webp" alt="Monograma Erica Loredo aplicado em tela de notebook" width="800" height="600" loading="lazy" decoding="async"></span>
-                        <span class="c-project__meta"><span class="c-project__name">Erica Loredo</span><span class="c-project__cat">Nutrição</span></span>
-                    </button>
-                </li>
-                <li class="c-project">
-                    <button type="button" class="c-project__button" data-media="src/img/opt/branding--branding-4-full.webp" data-type="image" data-title="Lara França" data-cursor="Abrir">
-                        <span class="c-project__frame"><img src="src/img/opt/thumbnail--tumbnail-4-800.webp" alt="Símbolo Lara França em linha contínua sobre cartão" width="800" height="600" loading="lazy" decoding="async"></span>
-                        <span class="c-project__meta"><span class="c-project__name">Lara França</span><span class="c-project__cat">Endocrinologia</span></span>
-                    </button>
-                </li>
-                <li class="c-project c-project--wide">
-                    <button type="button" class="c-project__button" data-media="src/img/opt/branding--branding-5-full.webp" data-type="image" data-title="Maria de Lourdes" data-cursor="Abrir">
-                        <span class="c-project__frame"><img src="src/img/opt/thumbnail--tumbnail-5-800.webp" alt="Monograma ML de Maria de Lourdes em fachada com folhagem" width="800" height="600" loading="lazy" decoding="async"></span>
-                        <span class="c-project__meta"><span class="c-project__name">Maria de Lourdes</span><span class="c-project__cat">Advocacia</span></span>
-                    </button>
-                </li>
-                <li class="c-project c-project--half">
-                    <button type="button" class="c-project__button" data-media="src/img/opt/branding--branding-1-full.webp" data-type="image" data-title="Altus Executive" data-cursor="Abrir">
-                        <span class="c-project__frame"><img src="src/img/opt/thumbnail--tumbnail-1-800.webp" alt="Símbolo Altus Executive em branco sobre carro escuro" width="800" height="600" loading="lazy" decoding="async"></span>
-                        <span class="c-project__meta"><span class="c-project__name">Altus Executive</span><span class="c-project__cat">Automóveis</span></span>
-                    </button>
-                </li>
-                <li class="c-project c-project--half c-project--pd">
-                    <button type="button" class="c-project__button" data-gallery="productDesign" data-cursor="Galeria">
-                        <span class="c-project__frame"><img src="src/img/opt/pd-capa-800.webp" alt="Capa Design de Produto sobre fotos de embalagens e totens" width="800" height="600" loading="lazy" decoding="async"></span>
-                        <span class="c-project__meta"><span class="c-project__name">Product Design</span><span class="c-project__cat">Galeria · interfaces</span></span>
-                    </button>
-                </li>
-            </ul>
-        </section>
-
-        <!-- ═══════════════ MAIS TRABALHOS (BENTO) ═══════════════ -->
-        <section class="s-more" id="mais-trabalhos" aria-labelledby="more-title" data-testid="more">
-            <header class="c-section-head">
-                <p class="c-eyebrow"><span>03</span> Conteúdo &amp; imagem</p>
-                <h2 class="c-section-head__title" id="more-title">Social, foto <em>&amp;</em> editorial</h2>
-            </header>
-
-            <ul class="s-more__bento" role="list">
-                <li class="c-tile c-tile--social" id="social-media">
-                    <button type="button" class="c-tile__button" data-gallery="social" data-cursor="Galeria">
-                        <img src="src/img/opt/social-midia--thumbail_socialmedia-800.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
-                        <span class="c-tile__body"><span class="c-tile__kicker">Galeria · 5 peças</span><span class="c-tile__title">Social media</span><span class="c-tile__desc">Gestão de conteúdo e direção visual de feeds.</span></span>
-                    </button>
-                </li>
-                <li class="c-tile c-tile--photo" id="fotografia">
-                    <button type="button" class="c-tile__button" data-gallery="foto" data-cursor="Galeria">
-                        <img src="src/img/opt/fotografia--thumbail_fotografia-800.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
-                        <span class="c-tile__body"><span class="c-tile__kicker">Galeria · 3 fotos</span><span class="c-tile__title">Olhar urbano</span><span class="c-tile__desc">Retrato e rua em preto e branco.</span></span>
-                    </button>
-                </li>
-                <li class="c-tile c-tile--book">
-                    <button type="button" class="c-tile__button" data-media="src/img/opt/thumbnail--ebook-1-full.webp" data-type="image" data-title="E-book: Regime de bens sem juridiquês" data-cursor="Abrir">
-                        <img src="src/img/opt/thumbnail--ebook-1-800.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
-                        <span class="c-tile__body"><span class="c-tile__kicker">E-book · Maria de Lourdes Moraes</span><span class="c-tile__title">Regime de bens sem juridiquês</span></span>
-                    </button>
-                </li>
-                <li class="c-tile c-tile--book">
-                    <button type="button" class="c-tile__button" data-media="src/img/opt/thumbnail--ebook-2-full.webp" data-type="image" data-title="E-book: A nova era da conservação alimentar no Brasil" data-cursor="Abrir">
-                        <img src="src/img/opt/thumbnail--ebook-2-800.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
-                        <span class="c-tile__body"><span class="c-tile__kicker">E-book · Luxor Food</span><span class="c-tile__title">A nova era da conservação alimentar</span></span>
-                    </button>
-                </li>
-            </ul>
-        </section>
-
-        <!-- ═══════════════ MOTION ═══════════════ -->
-        <section class="s-motion" id="motion" aria-labelledby="motion-title" data-testid="motion">
-            <header class="c-section-head">
-                <p class="c-eyebrow"><span>04</span> Motion &amp; filmes</p>
-                <h2 class="c-section-head__title" id="motion-title">Imagem em <em>movimento</em></h2>
-            </header>
-
-            <button type="button" class="c-reel" data-media="https://player.vimeo.com/video/1187397152" data-type="vimeo" data-title="Showreel — Antônio Henrique" data-cursor="Play" data-testid="reel">
-                <img class="c-reel__img" src="https://vumbnail.com/1187397152_large.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
-                <span class="c-reel__play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span>
-                <span class="c-reel__meta">
-                    <span class="c-reel__kicker">Showreel 2025</span>
-                    <span class="c-reel__title">Motion portfolio</span>
-                </span>
+        <div class="ident">
+            <h1 class="ident__title">Antônio Henrique<span class="sr-only">, diretor de arte e designer em São Paulo</span></h1>
+            <button type="button" class="ident__button" data-ident aria-label="Abrir o mural de trabalhos">
+                <canvas class="ident__canvas" aria-hidden="true"></canvas>
             </button>
-
-            <ol class="c-index" data-index data-testid="video-index">
-                <li class="c-index__item">
-                    <button type="button" class="c-index__button" data-media="https://player.vimeo.com/video/1197567323" data-type="vimeo" data-title="Nintendo 64 Logo on Blender" data-thumb="src/img/opt/ns-logo-n64-480.webp">
-                        <span class="c-index__num">01</span><span class="c-index__title">Nintendo 64 Logo on Blender</span><span class="c-index__cat">3D · Blender</span>
-                        <img class="c-index__thumb" src="src/img/opt/ns-logo-n64-480.webp" alt="" width="480" height="496" loading="lazy" decoding="async">
-                    </button>
-                </li>
-                <li class="c-index__item">
-                    <button type="button" class="c-index__button" data-media="https://player.vimeo.com/video/1146185264" data-type="vimeo" data-title="Video Portfolio" data-thumb="https://vumbnail.com/1146185264_large.jpg">
-                        <span class="c-index__num">02</span><span class="c-index__title">Video portfolio</span><span class="c-index__cat">Edição · 2024</span>
-                        <img class="c-index__thumb" src="https://vumbnail.com/1146185264_large.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
-                    </button>
-                </li>
-                <li class="c-index__item">
-                    <button type="button" class="c-index__button" data-media="https://player.vimeo.com/video/452013643" data-type="vimeo" data-title="Sumahaze 2017" data-thumb="https://vumbnail.com/452013643_large.jpg">
-                        <span class="c-index__num">03</span><span class="c-index__title">Sumahaze</span><span class="c-index__cat">Videoclipe · 2017</span>
-                        <img class="c-index__thumb" src="https://vumbnail.com/452013643_large.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
-                    </button>
-                </li>
-                <li class="c-index__item">
-                    <button type="button" class="c-index__button" data-media="https://player.vimeo.com/video/1084351301" data-type="vimeo" data-title="Orchestral Soundtrack" data-thumb="https://vumbnail.com/1084351301_large.jpg">
-                        <span class="c-index__num">04</span><span class="c-index__title">Orchestral soundtrack</span><span class="c-index__cat">Trilha · motion</span>
-                        <img class="c-index__thumb" src="https://vumbnail.com/1084351301_large.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
-                    </button>
-                </li>
-                <li class="c-index__item">
-                    <button type="button" class="c-index__button" data-media="https://player.vimeo.com/video/452016836" data-type="vimeo" data-title="Evento VM INK 2018" data-thumb="https://vumbnail.com/452016836_large.jpg">
-                        <span class="c-index__num">05</span><span class="c-index__title">Evento VM INK</span><span class="c-index__cat">Aftermovie · 2018</span>
-                        <img class="c-index__thumb" src="https://vumbnail.com/452016836_large.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
-                    </button>
-                </li>
-            </ol>
-            <div class="c-index__float" aria-hidden="true" data-index-float><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1" height="1"></div>
-        </section>
-
-        <!-- ═══════════════ MÚSICA ═══════════════ -->
-        <section class="s-music" id="musica" aria-labelledby="music-title" data-testid="music">
-            <div class="s-music__text">
-                <p class="c-eyebrow"><span>05</span> Música</p>
-                <h2 class="s-music__title" id="music-title">Pizzadelic<span class="u-accent">.</span></h2>
-                <p class="s-music__desc">O alter ego musical de Antônio: compositor e produtor que mistura alternativo, eletrônico e pop experimental. Cada lançamento é coletivo, com amigos e artistas convidados somando camadas às faixas.</p>
-                <ul class="c-chips" role="list" aria-label="Gêneros">
-                    <li>Alternativo</li><li>Eletrônico</li><li>Pop experimental</li>
-                </ul>
+            <p class="ident__hint" data-hint aria-hidden="true"><span class="pill">Role ou clique para abrir o mural</span></p>
+        </div>
+        
+        <section class="layer reel" id="showreel" aria-label="Showreel">
+            <div class="reel__screen">
+                <video class="reel__preview" muted loop playsinline preload="none" poster="src/img/opt/reel-preview-poster.webp" data-src="src/img/reel-preview.mp4" aria-hidden="true"></video>
+                <div class="reel__player" data-player></div>
+                <button type="button" class="reel__expand" data-expand><span class="pill">Assistir em tela cheia</span></button>
             </div>
-            <div class="s-music__player">
-                <iframe title="Pizzadelic no Spotify" src="https://open.spotify.com/embed/artist/42GRQ5uDSeHGl1qAf5bIxj?utm_source=generator&amp;theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-            </div>
-        </section>
-
-        <!-- ═══════════════ SOBRE ═══════════════ -->
-        <section class="s-about u-theme-paper" id="sobre" aria-labelledby="about-title" data-testid="about">
-            <figure class="s-about__figure">
-                <img src="src/img/opt/me-800.webp" srcset="src/img/opt/me-800.webp 800w" sizes="(max-width: 800px) 90vw, 38vw" alt="Antônio Henrique sorrindo, de gorro amarelo, sobre fundo amarelo" width="800" height="1067" loading="lazy" decoding="async">
-            </figure>
-            <div class="s-about__content">
-                <p class="c-eyebrow"><span>06</span> Sobre</p>
-                <h2 class="s-about__title" id="about-title">Antônio Henrique, <em>designer.</em></h2>
-                <div class="s-about__text">
-                    <p>Diretor de arte com foco em branding e design digital. Faz a ponte entre a estratégia do cliente e uma estética que se lembra, do briefing à última entrega.</p>
-                    <p>Trabalha o ciclo completo: planejamento, criação, produção e gestão de peças nos canais digitais. Formação em Publicidade &amp; Propaganda e domínio das ferramentas do mercado.</p>
-                </div>
-                <dl class="s-about__facts">
-                    <div><dt>Faz</dt><dd>Direção de arte, design, vídeo, fotografia, social media</dd></div>
-                    <div><dt>Ferramentas</dt><dd>Adobe Suite, Figma, Blender, CapCut, Meta Ads</dd></div>
-                    <div><dt>Base</dt><dd>São Paulo, Brasil</dd></div>
-                </dl>
-            </div>
-        </section>
-
-        <!-- ═══════════════ CONTATO ═══════════════ -->
-        <section class="s-contact u-theme-accent" id="contato" aria-labelledby="contact-title" data-testid="contact">
-            <p class="c-eyebrow"><span>07</span> Contato</p>
-            <h2 class="s-contact__title" id="contact-title">Vamos criar <span>algo junto?</span></h2>
-            <p class="s-contact__desc">Disponível para freelas, colaborações e projetos de longa duração.</p>
-            <ul class="s-contact__links" role="list">
-                <li><a class="c-link-row" href="https://www.instagram.com/nuvensgordas/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span class="c-link-row__handle">@nuvensgordas</span><span class="c-link-row__arrow" aria-hidden="true">↗</span><span class="u-visually-hidden">(abre em nova aba)</span></a></li>
-                <li><a class="c-link-row" href="https://www.linkedin.com/in/antoniohenriquedesign/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="c-link-row__handle">antoniohenriquedesign</span><span class="c-link-row__arrow" aria-hidden="true">↗</span><span class="u-visually-hidden">(abre em nova aba)</span></a></li>
-                <li><a class="c-link-row" href="https://www.behance.net/nuvensgordas" target="_blank" rel="noopener noreferrer"><span>Behance</span><span class="c-link-row__handle">nuvensgordas</span><span class="c-link-row__arrow" aria-hidden="true">↗</span><span class="u-visually-hidden">(abre em nova aba)</span></a></li>
+            <button type="button" class="pill reel__close" data-reel-close hidden>Fechar</button>
+            <ul class="reel__films" aria-label="Filmes">
+                <li><button type="button" class="pill" data-film="1187397152" aria-pressed="true">Showreel<span class="sr-only">, 2025</span></button></li>
+                <li><button type="button" class="pill" data-film="1197567323" aria-pressed="false">Nintendo 64 Logo on Blender<span class="sr-only">, 3D · Blender</span></button></li>
+                <li><button type="button" class="pill" data-film="1146185264" aria-pressed="false">Video portfolio<span class="sr-only">, Edição · 2024</span></button></li>
+                <li><button type="button" class="pill" data-film="452013643" aria-pressed="false">Sumahaze<span class="sr-only">, Videoclipe · 2017</span></button></li>
+                <li><button type="button" class="pill" data-film="1084351301" aria-pressed="false">Orchestral soundtrack<span class="sr-only">, Trilha · motion</span></button></li>
+                <li><button type="button" class="pill" data-film="452016836" aria-pressed="false">Evento VM INK<span class="sr-only">, Aftermovie · 2018</span></button></li>
             </ul>
         </section>
+
+        <section class="layer mural" id="mural" aria-label="Mural: colagem com todos os trabalhos. As mesmas peças estão em Cartazes, Marcas e Projetos."><div class="mural__canvas" data-mural aria-hidden="true"></div></section>
+
+        <section class="layer strip" id="cartazes" aria-label="Cartazes e motion posters">
+            <ol class="strip__track" data-strip>
+                <li class="strip__item" style="--ratio:0.8000"><button type="button" data-poster="0"><video muted loop playsinline preload="none" poster="src/img/opt/augustinho-dance-3-poster.webp" data-src="src/img/augustinho-dance-3.mp4" aria-hidden="true"></video><span class="sr-only">Augustinho Dance (vídeo)</span></button><p class="strip__caption" aria-hidden="true">Augustinho Dance<span>Motion</span></p></li>
+                <li class="strip__item" style="--ratio:0.7069"><button type="button" data-poster="1"><img src="src/img/opt/artorias-poster-4-480.webp" alt="Cartaz Dark Souls com o cavaleiro Artorias em preto e branco" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">Dark Souls — Artorias<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.7069"><button type="button" data-poster="2"><img src="src/img/opt/auto-da-compadecida-poster-2-480.webp" alt="Cartaz O Auto da Compadecida com cenas do filme e títulos em japonês" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">O Auto da Compadecida<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.8000"><button type="button" data-poster="3"><video muted loop playsinline preload="none" poster="src/img/opt/chainsawman-poster-1-poster.webp" data-src="src/img/chainsawman-poster-1.mp4" aria-hidden="true"></video><span class="sr-only">Chainsaw Man (vídeo)</span></button><p class="strip__caption" aria-hidden="true">Chainsaw Man<span>Motion</span></p></li>
+                <li class="strip__item" style="--ratio:0.7069"><button type="button" data-poster="4"><img src="src/img/opt/coraline-480.webp" alt="Cartaz Coraline com a casa rosa e a personagem em fundo claro" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">Coraline<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.8000"><button type="button" data-poster="5"><video muted loop playsinline preload="none" poster="src/img/opt/dandadan-motion-poster-1-poster.webp" data-src="src/img/dandadan-motion-poster-1.mp4" aria-hidden="true"></video><span class="sr-only">Dandadan (vídeo)</span></button><p class="strip__caption" aria-hidden="true">Dandadan<span>Motion</span></p></li>
+                <li class="strip__item" style="--ratio:0.7069"><button type="button" data-poster="6"><img src="src/img/opt/dark-souls-motion-poster-4-480.webp" alt="Cartaz Dark Souls com grade de cenas do jogo em preto" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">Dark Souls<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.7069"><button type="button" data-poster="7"><img src="src/img/opt/drink-poster-480.webp" alt="Cartaz tipográfico Drink com copo de whisky em preto e branco" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">Drink<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.7069"><button type="button" data-poster="8"><img src="src/img/opt/elden-ring-samurai-poster-1-480.webp" alt="Cartaz Elden Ring com silhueta de samurai diante de um sol laranja" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">Elden Ring — Samurai I<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.7069"><button type="button" data-poster="9"><img src="src/img/opt/elden-ring-samurai-poster-2-480.webp" alt="Cartaz Elden Ring com ilustração do samurai em traço branco sobre preto" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">Elden Ring — Samurai II<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.7069"><button type="button" data-poster="10"><img src="src/img/opt/elden-ring-samurai-poster-3-480.webp" alt="Cartaz Elden Ring com paisagens em alto contraste e lua crescente" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">Elden Ring — Samurai III<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.7069"><button type="button" data-poster="11"><img src="src/img/opt/fez-poster-1-480.webp" alt="Cartaz Fez com torre em pixel art flutuando sobre nuvens" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">Fez<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.8000"><button type="button" data-poster="12"><img src="src/img/opt/fifa-98-480.webp" alt="Cartaz World Cup 98 com colagem de fotos da Copa e textos em japonês" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">World Cup 98<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.8000"><button type="button" data-poster="13"><video muted loop playsinline preload="none" poster="src/img/opt/jujutsu-kaisen-motion-poster-3-poster.webp" data-src="src/img/jujutsu-kaisen-motion-poster-3.mp4" aria-hidden="true"></video><span class="sr-only">Jujutsu Kaisen (vídeo)</span></button><p class="strip__caption" aria-hidden="true">Jujutsu Kaisen<span>Motion</span></p></li>
+                <li class="strip__item" style="--ratio:1.0762"><button type="button" data-poster="14"><video muted loop playsinline preload="none" poster="src/img/opt/motion-poster-poster.webp" data-src="src/img/motion-poster.mp4" aria-hidden="true"></video><span class="sr-only">Abstract Motion (vídeo)</span></button><p class="strip__caption" aria-hidden="true">Abstract Motion<span>Motion</span></p></li>
+                <li class="strip__item" style="--ratio:0.8000"><button type="button" data-poster="15"><video muted loop playsinline preload="none" poster="src/img/opt/os-normais-motion-poster-poster.webp" data-src="src/img/os-normais-motion-poster.mp4" aria-hidden="true"></video><span class="sr-only">Os Normais (vídeo)</span></button><p class="strip__caption" aria-hidden="true">Os Normais<span>Motion</span></p></li>
+                <li class="strip__item" style="--ratio:0.5627"><button type="button" data-poster="16"><img src="src/img/opt/ozzy-480.webp" alt="Cartaz Ozzy com retrato em preto e branco e chifres" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">Ozzy<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.7069"><button type="button" data-poster="17"><img src="src/img/opt/poster-ramen-3-480.webp" alt="Cartaz tipográfico Ramen com tigela de lámen em preto e branco" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">Ramen<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.8000"><button type="button" data-poster="18"><video muted loop playsinline preload="none" poster="src/img/opt/project-datena-chair-2-poster.webp" data-src="src/img/project-datena-chair-2.mp4" aria-hidden="true"></video><span class="sr-only">Datena Chair (vídeo)</span></button><p class="strip__caption" aria-hidden="true">Datena Chair<span>Motion</span></p></li>
+                <li class="strip__item" style="--ratio:0.7069"><button type="button" data-poster="19"><img src="src/img/opt/projetc-teoe-poster-3-480.webp" alt="Cartaz The End of Evangelion com faixas de cenas do anime" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">The End of Evangelion<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.8000"><button type="button" data-poster="20"><img src="src/img/opt/skate-poster-3-480.webp" alt="Cartaz tipográfico Skate com skate em perspectiva" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">Skate<span>Cartaz</span></p></li>
+                <li class="strip__item" style="--ratio:0.7069"><button type="button" data-poster="21"><img src="src/img/opt/artorias-poster-3-480.webp" alt="Cartaz Dark Souls com Artorias e tipografia japonesa" loading="lazy" decoding="async" draggable="false"></button><p class="strip__caption" aria-hidden="true">Dark Souls — Artorias II<span>Cartaz</span></p></li>
+            </ol>
+            <div class="strip__controls">
+                <button type="button" class="pill" data-strip-prev aria-label="Cartaz anterior">Anterior</button>
+                <span class="pill is-static"><span data-strip-current>01</span>/22</span>
+                <button type="button" class="pill" data-strip-next aria-label="Próximo cartaz">Próximo</button>
+            </div>
+        </section>
+
+        <section class="layer wall" id="marcas" aria-label="Marcas e clientes">
+            <ul class="wall__grid" data-wall>
+                <li class="wall__tile"><button type="button" class="card-photo" data-brand="0"><img src="src/img/opt/thumbnail--tumbnail-6-800.webp" alt="Marca Guarda: montanha sobre sol listrado em degradê" width="800" height="600" loading="lazy" decoding="async" draggable="false"><span class="card-photo__name">Guarda</span><span class="card-photo__field">Design de produto</span></button></li>
+                <li class="wall__tile"><button type="button" class="card-photo" data-brand="1"><img src="src/img/opt/trabalhei--destaque-yamaha-800.webp" alt="Marca Yamaha" width="800" height="600" loading="lazy" decoding="async" draggable="false"><span class="card-photo__name">Yamaha</span><span class="card-photo__field">Cliente</span></button></li>
+                <li class="wall__tile"><button type="button" class="card-photo" data-brand="2"><img src="src/img/opt/thumbnail--tumbnail-2-800.webp" alt="Símbolo DSK Arquitetura: arcos concêntricos em linhas finas" width="800" height="600" loading="lazy" decoding="async" draggable="false"><span class="card-photo__name">DSK Arquitetura</span><span class="card-photo__field">Arquitetura</span></button></li>
+                <li class="wall__tile"><button type="button" class="card-photo" data-brand="3"><img src="src/img/opt/thumbnail--tumbnail-3-800.webp" alt="Monograma Erica Loredo aplicado em tela de notebook" width="800" height="600" loading="lazy" decoding="async" draggable="false"><span class="card-photo__name">Erica Loredo</span><span class="card-photo__field">Nutrição</span></button></li>
+                <li class="wall__tile"><button type="button" class="card-photo" data-brand="4"><img src="src/img/opt/trabalhei--destaque-gilbarco-800.webp" alt="Marca Gilbarco Veeder-Root" width="800" height="600" loading="lazy" decoding="async" draggable="false"><span class="card-photo__name">Gilbarco Veeder-Root</span><span class="card-photo__field">Cliente</span></button></li>
+                <li class="wall__tile"><button type="button" class="card-photo" data-brand="5"><img src="src/img/opt/thumbnail--tumbnail-4-800.webp" alt="Símbolo Lara França em linha contínua sobre cartão" width="800" height="600" loading="lazy" decoding="async" draggable="false"><span class="card-photo__name">Lara França</span><span class="card-photo__field">Endocrinologia</span></button></li>
+                <li class="wall__tile"><button type="button" class="card-photo" data-brand="6"><img src="src/img/opt/trabalhei--destaque-egtc-800.webp" alt="Marca EGTC Engetec Infra" width="800" height="600" loading="lazy" decoding="async" draggable="false"><span class="card-photo__name">EGTC Engetec Infra</span><span class="card-photo__field">Cliente</span></button></li>
+                <li class="wall__tile"><button type="button" class="card-photo" data-brand="7"><img src="src/img/opt/thumbnail--tumbnail-5-800.webp" alt="Monograma ML de Maria de Lourdes em fachada com folhagem" width="800" height="600" loading="lazy" decoding="async" draggable="false"><span class="card-photo__name">Maria de Lourdes</span><span class="card-photo__field">Advocacia</span></button></li>
+                <li class="wall__tile"><button type="button" class="card-photo" data-brand="8"><img src="src/img/opt/thumbnail--tumbnail-1-800.webp" alt="Símbolo Altus Executive em branco sobre carro escuro" width="800" height="600" loading="lazy" decoding="async" draggable="false"><span class="card-photo__name">Altus Executive</span><span class="card-photo__field">Automóveis</span></button></li>
+                <li class="wall__tile"><button type="button" class="card-photo" data-brand="9"><img src="src/img/opt/trabalhei--destaque-ciee-800.webp" alt="Marca CIEE RS" width="800" height="600" loading="lazy" decoding="async" draggable="false"><span class="card-photo__name">CIEE RS</span><span class="card-photo__field">Cliente</span></button></li>
+            </ul>
+        </section>
+
+        <section class="layer projects" id="projetos" aria-label="Projetos" tabindex="-1">
+            <ul class="projects__grid">
+                <li><button type="button" class="project" data-series="0"><span class="project__image"><img src="src/img/opt/social-midia--7-720.webp" alt="Social media, imagem 1 de 5" loading="lazy" decoding="async" class="is-on"><img src="src/img/opt/social-midia--8-720.webp" alt="" loading="lazy" decoding="async"><img src="src/img/opt/social-midia--9-720.webp" alt="" loading="lazy" decoding="async"><img src="src/img/opt/social-midia--10-720.webp" alt="" loading="lazy" decoding="async"><img src="src/img/opt/social-midia--11-720.webp" alt="" loading="lazy" decoding="async"><span class="project__ticks" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></span></span><span class="project__title">Social media</span><span class="project__meta">5 peças</span><span class="project__text">Gestão de conteúdo e direção visual de feeds.</span></button></li>
+                <li><button type="button" class="project" data-series="1"><span class="project__image"><img src="src/img/opt/fotografia--12-720.webp" alt="Olhar urbano, imagem 1 de 3" loading="lazy" decoding="async" class="is-on"><img src="src/img/opt/fotografia--13-720.webp" alt="" loading="lazy" decoding="async"><img src="src/img/opt/fotografia--14-720.webp" alt="" loading="lazy" decoding="async"><span class="project__ticks" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span></span><span class="project__title">Olhar urbano</span><span class="project__meta">3 fotos</span><span class="project__text">Retrato e rua em preto e branco.</span></button></li>
+                <li><button type="button" class="project" data-series="2"><span class="project__image"><img src="src/img/opt/pd-20-720.webp" alt="Product Design, imagem 1 de 3" loading="lazy" decoding="async" class="is-on"><img src="src/img/opt/pd-21-720.webp" alt="" loading="lazy" decoding="async"><img src="src/img/opt/pd-22-720.webp" alt="" loading="lazy" decoding="async"><span class="project__ticks" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span></span><span class="project__title">Product Design</span><span class="project__meta">3 telas</span><span class="project__text">Design de produto e interfaces.</span></button></li>
+                <li><button type="button" class="project" data-series="3"><span class="project__image"><img src="src/img/opt/client-gilbarco-1-720.webp" alt="Gilbarco Veeder-Root: trabalho 1" loading="lazy" decoding="async" class="is-on"><img src="src/img/opt/client-gilbarco-2-720.webp" alt="" loading="lazy" decoding="async"><span class="project__ticks" aria-hidden="true"><i class="is-on"></i><i></i></span></span><span class="project__title">Gilbarco Veeder-Root</span><span class="project__meta">Cliente</span><span class="project__text">Design gráfico, social media e campanha visual.</span></button></li>
+                <li><button type="button" class="project" data-series="4"><span class="project__image"><img src="src/img/opt/client-ciee-1-720.webp" alt="CIEE RS: trabalho 1" loading="lazy" decoding="async" class="is-on"><img src="src/img/opt/client-ciee-2-720.webp" alt="" loading="lazy" decoding="async"><span class="project__ticks" aria-hidden="true"><i class="is-on"></i><i></i></span></span><span class="project__title">CIEE RS</span><span class="project__meta">Cliente</span><span class="project__text">Identidade visual, motion graphics e redes sociais.</span></button></li>
+                <li><button type="button" class="project" data-series="5"><span class="project__image"><img src="src/img/opt/client-yamaha-1-720.webp" alt="Yamaha: trabalho 1" loading="lazy" decoding="async" class="is-on"></span><span class="project__title">Yamaha</span><span class="project__meta">Cliente</span><span class="project__text">Identidade visual, social media, gestão de conteúdo e campanha digital.</span></button></li>
+                <li><button type="button" class="project" data-series="6"><span class="project__image"><img src="src/img/opt/client-egtc-1-720.webp" alt="EGTC Engetec Infra: trabalho 1" loading="lazy" decoding="async" class="is-on"></span><span class="project__title">EGTC Engetec Infra</span><span class="project__meta">Cliente</span><span class="project__text">Branding, design gráfico e material institucional.</span></button></li>
+                <li><button type="button" class="project" data-series="7"><span class="project__image"><img src="src/img/opt/thumbnail--ebook-1-800.webp" alt="Capa do e-book Regime de bens sem juridiquês" loading="lazy" decoding="async" class="is-on"></span><span class="project__title">Regime de bens sem juridiquês</span><span class="project__meta">E-book</span><span class="project__text">Editorial para Maria de Lourdes Moraes.</span></button></li>
+                <li><button type="button" class="project" data-series="8"><span class="project__image"><img src="src/img/opt/thumbnail--ebook-2-800.webp" alt="Capa do e-book A nova era da conservação alimentar no Brasil" loading="lazy" decoding="async" class="is-on"></span><span class="project__title">A nova era da conservação alimentar</span><span class="project__meta">E-book</span><span class="project__text">Editorial para a Luxor Food.</span></button></li>
+            </ul>
+        </section>
+
+        <section class="layer music" id="musica" aria-labelledby="music-title">
+            <div class="music__bar" data-music-handle><h2 id="music-title">Pizzadelic</h2><button type="button" class="pill" data-close-layer="musica">Fechar</button></div>
+            <p>O alter ego musical de Antônio: compositor e produtor que mistura alternativo, eletrônico e pop experimental. Cada lançamento é coletivo, com amigos e artistas convidados somando camadas às faixas.</p>
+            <div class="music__player" data-spotify="https://open.spotify.com/embed/artist/42GRQ5uDSeHGl1qAf5bIxj?utm_source=generator&amp;theme=0"></div>
+            <a href="https://open.spotify.com/artist/42GRQ5uDSeHGl1qAf5bIxj" target="_blank" rel="noopener noreferrer">Ouvir no Spotify ↗<span class="sr-only"> (abre em nova aba)</span></a>
+        </section>
+        
+        <aside class="layer info" id="info" aria-label="Informações">
+            <div class="info__card">
+                <button type="button" class="pill info__close" data-close-layer="info">Fechar</button>
+                <img class="info__photo" src="src/img/opt/me-800.webp" alt="Antônio Henrique sorrindo, de gorro amarelo, sobre fundo amarelo" width="800" height="1067" loading="lazy" decoding="async">
+                <p>Antônio Henrique é diretor de arte com foco em branding e design digital. Faz a ponte entre a estratégia do cliente e uma estética que se lembra, do briefing à última entrega.</p>
+                <p>Trabalha o ciclo completo: planejamento, criação, produção e gestão de peças nos canais digitais. Formação em Publicidade &amp; Propaganda e domínio das ferramentas do mercado.</p>
+                <p>8+ anos de estrada, 60+ projetos entregues.</p>
+            </div>
+            <div class="info__card"><h2>Contato</h2>
+                <p>Disponível para freelas, colaborações e projetos de longa duração.</p>
+                <ul class="info__links"><li><a href="https://www.instagram.com/nuvensgordas/" target="_blank" rel="noopener noreferrer">Instagram<span>@nuvensgordas ↗</span><span class="sr-only"> (abre em nova aba)</span></a></li><li><a href="https://www.linkedin.com/in/antoniohenriquedesign/" target="_blank" rel="noopener noreferrer">LinkedIn<span>antoniohenriquedesign ↗</span><span class="sr-only"> (abre em nova aba)</span></a></li><li><a href="https://www.behance.net/nuvensgordas" target="_blank" rel="noopener noreferrer">Behance<span>nuvensgordas ↗</span><span class="sr-only"> (abre em nova aba)</span></a></li></ul>
+            </div>
+            <div class="info__card"><h2>Faz</h2><ul><li>Direção de arte</li><li>Branding</li><li>Motion graphics</li><li>Vídeo</li><li>Fotografia</li><li>Social media</li></ul></div>
+            <div class="info__card"><h2>Ferramentas</h2><ul><li>Adobe Suite</li><li>Figma</li><li>Blender</li><li>CapCut</li><li>Meta Ads</li></ul></div>
+            <div class="info__card"><h2>Marcas</h2><ul><li>Guarda</li><li>Yamaha</li><li>DSK Arquitetura</li><li>Erica Loredo</li><li>Gilbarco Veeder-Root</li><li>Lara França</li><li>EGTC Engetec Infra</li><li>Maria de Lourdes</li><li>Altus Executive</li><li>CIEE RS</li></ul></div>
+            <div class="info__card"><h2>Base</h2><p>São Paulo, Brasil</p><p>© 2026 Antônio Henrique<br>Desenvolvimento: Fabio Javarrotti</p></div>
+        </aside>
     </main>
 
-    <footer class="l-footer">
-        <p class="c-logo" aria-hidden="true">AH<span class="u-accent">.</span></p>
-        <p class="l-footer__copy">© <span data-year>2026</span> Antônio Henrique. Todos os direitos reservados.</p>
-        <a href="#topo" class="c-button c-button--small c-button--ghost">Voltar ao topo ↑</a>
+    <footer class="clock" aria-label="Data e hora em São Paulo">
+        <span data-date></span><span data-time></span><span>Disponível para projetos</span>
     </footer>
 
-    <!-- ═══════════════ MODAIS (dialog nativo: foco preso + Esc) ═══════════════ -->
-    <dialog class="c-modal" id="media-modal" aria-labelledby="media-modal-title" data-testid="media-modal">
-        <div class="c-modal__bar">
-            <h2 class="c-modal__title" id="media-modal-title">Visualizar</h2>
-            <p class="c-modal__count" data-modal-count aria-live="polite"></p>
-            <button type="button" class="c-icon-button" data-close aria-label="Fechar">
-                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-            </button>
-        </div>
-        <div class="c-modal__stage" id="modal-body-content" data-modal-body></div>
-        <button type="button" class="c-icon-button c-modal__nav c-modal__nav--prev" data-modal-prev aria-label="Imagem anterior" hidden>
-            <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button type="button" class="c-icon-button c-modal__nav c-modal__nav--next" data-modal-next aria-label="Próxima imagem" hidden>
-            <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-    </dialog>
+    <div class="tag pill" data-tag aria-hidden="true"></div>
 
-    <dialog class="c-modal c-modal--sheet" id="client-modal" aria-labelledby="client-modal-title" data-testid="client-modal">
-        <div class="c-modal__bar">
-            <h2 class="c-modal__title" id="client-modal-title">Cliente</h2>
-            <button type="button" class="c-icon-button" data-close aria-label="Fechar">
-                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-            </button>
-        </div>
-        <div class="c-client-sheet" id="client-modal-body"></div>
+    <dialog class="lightbox" data-testid="lightbox" aria-labelledby="lightbox-title">
+        <div class="lightbox__stage" data-stage></div>
+        <button type="button" class="pill lightbox__close" data-close>Fechar</button>
+        <button type="button" class="pill lightbox__prev" data-prev>Anterior</button>
+        <button type="button" class="pill lightbox__next" data-next>Próxima</button>
+        <p class="lightbox__caption"><span class="pill is-static" id="lightbox-title"></span><span class="pill is-static" data-count aria-live="polite"></span></p>
     </dialog>
-
 </body>
 </html>
